@@ -10,6 +10,27 @@
   const APP_STORE_URL = "https://apps.apple.com/app/id6828308099?pt=129700022&ct=site&mt=12";
   $$(".store-link").forEach(a => { a.href = APP_STORE_URL; });
 
+  // ---------- Preço do Pro ----------
+  // Preços conferidos na App Store em 16/12/2026. Se mudar o preço no App Store Connect, mude aqui também.
+  // O país vem do fuso do aparelho (sem cookies nem consulta a servidor). Fora da lista: dólar, como nos EUA
+  const PRICES = { BRL: 39.9, EUR: 6.99, USD: 5.99, GBP: 5.99, CHF: 5, CAD: 7.99, MXN: 129, AUD: 9.99, INR: 599, JPY: 1000, SEK: 79, PLN: 29.99 };
+  const ZONES = {
+    BRL: "America/Sao_Paulo America/Bahia America/Fortaleza America/Recife America/Maceio America/Belem America/Santarem America/Araguaina America/Manaus America/Cuiaba America/Campo_Grande America/Porto_Velho America/Boa_Vista America/Rio_Branco America/Eirunepe America/Noronha",
+    EUR: "Europe/Berlin Europe/Busingen Europe/Lisbon Atlantic/Madeira Atlantic/Azores Europe/Madrid Africa/Ceuta Atlantic/Canary Europe/Rome Europe/Paris Europe/Monaco Europe/Vienna Europe/Dublin Europe/Amsterdam Europe/Brussels Europe/Luxembourg Europe/Helsinki Europe/Mariehamn Europe/Athens Europe/Ljubljana Europe/Bratislava Europe/Zagreb Europe/Malta Asia/Nicosia Europe/Tallinn Europe/Riga Europe/Vilnius Europe/Sofia",
+    GBP: "Europe/London",
+    CHF: "Europe/Zurich",
+    CAD: "America/Toronto America/Montreal America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/Moncton America/Regina America/St_Johns America/Whitehorse America/Yellowknife",
+    MXN: "America/Mexico_City America/Monterrey America/Merida America/Cancun America/Chihuahua America/Ciudad_Juarez America/Hermosillo America/Mazatlan America/Tijuana America/Matamoros America/Bahia_Banderas",
+    AUD: "Australia/Sydney Australia/Melbourne Australia/Brisbane Australia/Perth Australia/Adelaide Australia/Hobart Australia/Darwin",
+    INR: "Asia/Kolkata Asia/Calcutta",
+    JPY: "Asia/Tokyo",
+    SEK: "Europe/Stockholm",
+    PLN: "Europe/Warsaw",
+  };
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const currency = Object.keys(ZONES).find(c => ZONES[c].split(" ").includes(zone)) || "USD";
+  const price = locale => new Intl.NumberFormat(locale, { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" }).format(PRICES[currency]);
+
   // ---------- Idioma ----------
   const EN = {
     "nav.features": "Features", "cta.short": "Download",
@@ -39,7 +60,7 @@
     "b.theme.t": "Light and dark", "b.theme.p": "Follows your Mac's appearance and starts with it, if you want.",
     "pro.title": "Buy once.<br><em>Keep it forever.</em>",
     "pro.lead": "Try every Pro feature free for 14 days. Nothing is charged automatically. After that, unlock Pro with a one-time purchase.",
-    "pro.days": "days free", "pro.price": "€6.99", "pro.once": "once, no subscription",
+    "pro.days": "days free", "pro.once": "once, no subscription",
     "pro.l1": "Travel time and an alert when it's time to leave", "pro.l2": "Second time zone",
     "pro.l3": "Search and invitation replies", "pro.l4": "Google Meet and guests when creating events",
     "pro.l5": "Daily summary at the time you choose",
@@ -85,7 +106,7 @@
     "b.theme.t": "Hell und dunkel", "b.theme.p": "Folgt dem Erscheinungsbild deines Mac und startet auf Wunsch mit ihm.",
     "pro.title": "Einmal kaufen.<br><em>Für immer nutzen.</em>",
     "pro.lead": "Teste alle Pro-Funktionen 14 Tage gratis. Es wird nichts automatisch abgebucht. Danach schaltest du Pro mit einem Einmalkauf frei.",
-    "pro.days": "Tage gratis", "pro.price": "6,99 €", "pro.once": "einmalig, kein Abo",
+    "pro.days": "Tage gratis", "pro.once": "einmalig, kein Abo",
     "pro.l1": "Wegzeit und ein Hinweis, wann du losmusst", "pro.l2": "Zweite Zeitzone",
     "pro.l3": "Suche und Antworten auf Einladungen", "pro.l4": "Google Meet und Gäste beim Erstellen von Terminen",
     "pro.l5": "Tagesübersicht zur Uhrzeit deiner Wahl",
@@ -131,7 +152,7 @@
     "b.theme.t": "Claro y oscuro", "b.theme.p": "Sigue la apariencia de tu Mac y se abre con él, si quieres.",
     "pro.title": "Cómpralo una vez.<br><em>Úsalo para siempre.</em>",
     "pro.lead": "Prueba todas las funciones Pro gratis durante 14 días. No se cobra nada automáticamente. Después, desbloquea Pro con una compra única.",
-    "pro.days": "días gratis", "pro.price": "6,99 €", "pro.once": "una vez, sin suscripción",
+    "pro.days": "días gratis", "pro.once": "una vez, sin suscripción",
     "pro.l1": "Tiempo de desplazamiento y aviso de cuándo salir", "pro.l2": "Segunda zona horaria",
     "pro.l3": "Búsqueda y respuesta a invitaciones", "pro.l4": "Google Meet e invitados al crear eventos",
     "pro.l5": "Resumen del día a la hora que elijas",
@@ -177,7 +198,7 @@
     "b.theme.t": "Chiaro e scuro", "b.theme.p": "Segue l’aspetto del tuo Mac e si apre insieme a lui, se vuoi.",
     "pro.title": "Compralo una volta.<br><em>Usalo per sempre.</em>",
     "pro.lead": "Prova tutte le funzioni Pro gratis per 14 giorni. Non viene addebitato nulla automaticamente. Poi sblocca Pro con un acquisto unico.",
-    "pro.days": "giorni gratis", "pro.price": "6,99 €", "pro.once": "una volta, nessun abbonamento",
+    "pro.days": "giorni gratis", "pro.once": "una volta, nessun abbonamento",
     "pro.l1": "Tempo di spostamento e avviso di quando uscire", "pro.l2": "Secondo fuso orario",
     "pro.l3": "Ricerca e risposta agli inviti", "pro.l4": "Google Meet e invitati quando crei eventi",
     "pro.l5": "Riepilogo del giorno all’orario che scegli",
@@ -218,6 +239,7 @@
     document.title = t("title");
     $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    $("[data-price]").textContent = price(HTML_LANG[lang]);
     $(".lang").value = lang;
     splitWords();
     placePerks();
