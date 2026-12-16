@@ -5,8 +5,9 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Link da Mac App Store, sem país: a Apple leva cada pessoa à loja dela
-  const APP_STORE_URL = "https://apps.apple.com/app/id6828308099?mt=12";
+  // Link da Mac App Store, sem país: a Apple leva cada pessoa à loja dela.
+  // pt + ct=site: a etiqueta que faz o App Store Connect contar (em Campaigns) os downloads vindos do site
+  const APP_STORE_URL = "https://apps.apple.com/app/id6828308099?pt=129700022&ct=site&mt=12";
   $$(".store-link").forEach(a => { a.href = APP_STORE_URL; });
 
   // ---------- Idioma ----------
