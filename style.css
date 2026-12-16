@@ -69,3 +69,10 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height:
   dl { grid-template-columns: 1fr; gap: 0; }
   dd { margin-bottom: 10px; }
 }
+
+/* Novidades */
+.version { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; }
+.version .date { margin-left: 8px; color: var(--muted); font-size: 15px; font-weight: 400; }
+.version .soon { margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
+li + li { margin-top: 6px; }
+nav a[aria-current] { color: var(--text); font-weight: 600; }
