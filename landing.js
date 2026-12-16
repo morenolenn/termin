@@ -5,8 +5,8 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Link da Mac App Store: troque quando o app estiver publicado
-  const APP_STORE_URL = "#baixar";
+  // Link da Mac App Store, sem país: a Apple leva cada pessoa à loja dela
+  const APP_STORE_URL = "https://apps.apple.com/app/id6828308099?mt=12";
   $$(".store-link").forEach(a => { a.href = APP_STORE_URL; });
 
   // ---------- Idioma ----------
