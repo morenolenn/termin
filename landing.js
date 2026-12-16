@@ -12,7 +12,7 @@
 
   // ---------- Idioma ----------
   const EN = {
-    "nav.features": "Features", "nav.privacy": "Privacy", "cta.short": "Download",
+    "nav.features": "Features", "cta.short": "Download",
     "cta.store": "Download on the App Store",
     "hero.eyebrow": "For Mac · Free on the App Store",
     "hero.t1": "Your next meeting.", "hero.t2": "Always in sight.",
@@ -58,7 +58,7 @@
     "minutes": m => `in ${m} min`, "now": "now", "title": "Termin – Your next meeting in the Mac menu bar",
   };
   const DE = {
-    "nav.features": "Funktionen", "nav.privacy": "Datenschutz", "cta.short": "Laden",
+    "nav.features": "Funktionen", "cta.short": "Laden",
     "cta.store": "Im App Store laden",
     "hero.eyebrow": "Für den Mac · Gratis im App Store",
     "hero.t1": "Dein nächstes Meeting.", "hero.t2": "Immer im Blick.",
@@ -104,7 +104,7 @@
     "minutes": m => `in ${m} Min.`, "now": "jetzt", "title": "Termin – Dein nächstes Meeting in der Menüleiste des Mac",
   };
   const ES = {
-    "nav.features": "Funciones", "nav.privacy": "Privacidad", "cta.short": "Descargar",
+    "nav.features": "Funciones", "cta.short": "Descargar",
     "cta.store": "Descargar en el App Store",
     "hero.eyebrow": "Para Mac · Gratis en el App Store",
     "hero.t1": "Tu próxima reunión.", "hero.t2": "Siempre a la vista.",
@@ -150,7 +150,7 @@
     "minutes": m => `en ${m} min`, "now": "ahora", "title": "Termin – Tu próxima reunión en la barra de menús del Mac",
   };
   const IT = {
-    "nav.features": "Funzioni", "nav.privacy": "Privacy", "cta.short": "Scarica",
+    "nav.features": "Funzioni", "cta.short": "Scarica",
     "cta.store": "Scarica dall’App Store",
     "hero.eyebrow": "Per Mac · Gratis sull’App Store",
     "hero.t1": "La prossima riunione.", "hero.t2": "Sempre in vista.",
@@ -232,7 +232,8 @@
   });
 
   // ---------- Estatísticas (Umami) ----------
-  // Cliques nos botões vêm dos atributos data-umami-event no HTML; aqui ficam os eventos feitos em código
+  // Cliques nos botões vêm dos atributos data-umami-event no HTML; os outros links, do stats.js;
+  // aqui ficam os eventos feitos em código
   const stat = (name, data) => { try { window.umami?.track(name, data); } catch {} };
 
   // Até onde a pessoa rolou: conta cada seção uma vez por visita, quando o topo dela passa do meio da tela
