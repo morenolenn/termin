@@ -217,7 +217,7 @@
     "minutes": m => `tra ${m} min`, "now": "ora", "title": "Termin – La prossima riunione nella barra dei menu del Mac",
   };
   const PT = {
-    "minutes": m => `em ${m} min`, "now": "agora", "title": document.title,
+    "minutes": m => `em ${m} min`, "now": "agora", "title": "Termin – Sua próxima reunião na barra de menus do Mac",
     "ct.sending": "Enviando…", "ct.ok": "Obrigado! Sua mensagem foi enviada.", "ct.err": "Não foi possível enviar. Tente de novo daqui a pouco.",
     "ct.missing": "Preencha seu nome, um e-mail válido e a mensagem.",
   };
@@ -226,9 +226,13 @@
 
   const LANGS = { pt: PT, en: EN, de: DE, es: ES, it: IT };
   const HTML_LANG = { pt: "pt-BR", en: "en", de: "de", es: "es", it: "it" };
+  const remember = () => { try { localStorage.setItem("termin-lang", lang); } catch {} };
   let lang;
   try { lang = localStorage.getItem("termin-lang"); } catch {}
   if (!LANGS[lang]) lang = { pt: "pt", de: "de", es: "es", it: "it" }[navigator.language.slice(0, 2).toLowerCase()] || "en";
+  // Cada idioma tem o próprio endereço (/en/, /de/…), e quem abre um deles vê aquele idioma
+  const pathLang = location.pathname.split("/")[1];
+  if (Object.hasOwn(LANGS, pathLang)) { lang = pathLang; remember(); }
   // Links de contato das páginas de suporte e privacidade já dizem o idioma
   const HASH_LANG = { "#contato": "pt", "#contact": "en", "#kontakt": "de", "#contacto": "es", "#contatti": "it" };
   if (HASH_LANG[location.hash]) lang = HASH_LANG[location.hash];
@@ -237,6 +241,10 @@
   function applyLang() {
     document.documentElement.lang = HTML_LANG[lang];
     document.title = t("title");
+    // O endereço acompanha o idioma, para o link copiado ter a prévia certa.
+    // O canonical vai junto porque o botão Compartilhar do Safari usa ele.
+    if (location.pathname !== `/${lang}/`) history.replaceState(history.state, "", `/${lang}/${location.search}${location.hash}`);
+    $("link[rel=canonical]").href = `https://termin-app.com/${lang}/`;
     $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     $("[data-price]").textContent = price(HTML_LANG[lang]);
@@ -248,7 +256,7 @@
   }
   $(".lang").addEventListener("change", e => {
     lang = e.target.value;
-    try { localStorage.setItem("termin-lang", lang); } catch {}
+    remember();
     stat("Trocou idioma", { para: lang });
     applyLang();
   });
